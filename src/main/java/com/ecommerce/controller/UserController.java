@@ -1,0 +1,34 @@
+package com.ecommerce.controller;
+
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.ecommerce.dto.LoginRequest;
+import com.ecommerce.dto.UserRequest;
+import com.ecommerce.dto.UserResponse;
+import com.ecommerce.service.UserService;
+
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/api/users")
+public class UserController {
+	private final UserService userService;
+
+	public UserController(UserService userService) {
+		this.userService = userService;
+	}
+
+	@PostMapping("/register")
+	public UserResponse register(@Valid @RequestBody UserRequest request) {
+		return userService.register(request);
+	}
+
+	@PostMapping("/login")
+	public UserResponse login(@Valid @RequestBody LoginRequest request) {
+		return userService.login(request);
+	}
+
+}
